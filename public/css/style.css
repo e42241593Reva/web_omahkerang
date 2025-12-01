@@ -1,0 +1,2670 @@
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff;
+}
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* Header */
+header {
+    background: #fff;
+    padding: 20px 0;
+}
+
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+
+.logo img { height: 50px; }
+
+nav ul { list-style: none; display: flex; gap: 30px; }
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+}
+nav ul li a.active, nav ul li a:hover { color: #800000; }
+
+/* =========================================
+   HEADER BERANDA (MAROON UPGRADED CSS)
+   ========================================= */
+
+.home-maroon-hero {
+    position: relative;
+    width: 100%;
+    min-height: 90vh; /* Tinggi lebih lega */
+    background-color: #800000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+/* 1. BACKGROUND LEBIH MENARIK (GRADASI) */
+.maroon-bg-solid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Gradasi Diagonal: Merah Terang ke Merah Gelap */
+    background: linear-gradient(135deg, #a30000 0%, #5c0000 100%);
+    z-index: 0;
+}
+
+/* Pattern Overlay (Biar gak polos banget) */
+.hero-pattern-overlay-maroon {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Pattern garis halus */
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.03) 0px,
+        rgba(0, 0, 0, 0.03) 2px,
+        transparent 2px,
+        transparent 10px
+    );
+    z-index: 1;
+}
+
+.relative-z {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-wrapper-maroon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* --- KIRI: TYPOGRAPHY (LEBIH TEGAS) --- */
+.hero-text-maroon {
+    flex: 1;
+    max-width: 600px;
+    animation: fadeUpHero 1s ease-out;
+    color: #fff;
+    padding-left: 20px; /* Jarak aman */
+}
+
+/* Judul Utama: Lebih Pop-up */
+.maroon-title-brand {
+    font-family: 'Montserrat', sans-serif; /* Ganti ke font tebal modern */
+    font-size: 5rem;
+    font-weight: 900; /* Super Bold */
+    letter-spacing: -2px; /* Rapat biar keren */
+    margin: 0 0 20px 0;
+    line-height: 0.9;
+    text-transform: uppercase;
+    /* Efek Bayangan Teks */
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.maroon-desc {
+    font-family: 'Montserrat', sans-serif;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 400;
+    border-left: 3px solid #ffc107; /* Garis emas di kiri paragraf */
+    padding-left: 20px;
+}
+
+/* Tombol Lebih Mewah */
+.btn-wrapper-maroon { display: flex; gap: 20px; }
+
+.btn-maroon-gold {
+    padding: 18px 45px;
+    /* Gradasi Emas */
+    background: linear-gradient(to right, #ffc107, #ffdb58); 
+    color: #800000;
+    border-radius: 50px;
+    font-weight: 800;
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-maroon-gold:hover {
+    transform: translateY(-5px) scale(1.05); /* Efek naik & membesar dikit */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    background: #fff; /* Jadi putih pas dihover */
+}
+
+
+/* --- KANAN: VISUAL (THE DISH) --- */
+.hero-image-maroon {
+    flex: 1.2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Efek Cahaya Belakang (Lebih Dramatis) */
+.glow-circle-maroon {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.25) 0%, transparent 70%); /* Cahaya Emas Pudar */
+    border-radius: 50%;
+    z-index: 0;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+/* Gambar Piring (Lebih Realistis) */
+.floating-dish-maroon {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Gambar diperbesar dikit */
+    height: auto;
+    z-index: 2;
+    /* Bayangan piring ke bawah */
+    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5)); 
+    animation: floatDish 5s ease-in-out infinite;
+}
+
+/* ANIMASI HALUS */
+@keyframes floatDish {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(2deg); } /* Gerak naik turun + muter dikit */
+}
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.3; }
+    100% { transform: scale(1.1); opacity: 0.6; }
+}
+@keyframes fadeUpHero {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIF HP */
+@media (max-width: 768px) {
+    .home-maroon-hero { min-height: auto; padding: 120px 0 80px 0; text-align: center; }
+    .hero-wrapper-maroon { flex-direction: column-reverse; gap: 40px; }
+    .hero-text-maroon { padding: 0 20px; }
+    .maroon-title-brand { font-size: 3.5rem; }
+    .maroon-desc { 
+        font-size: 1rem; 
+        border-left: none; /* Hilangkan garis pinggir di HP */
+        padding-left: 0;
+    }
+    .btn-wrapper-maroon { justify-content: center; }
+    .hero-image-maroon { width: 100%; }
+    .floating-dish-maroon { max-width: 320px; }
+    .glow-circle-maroon { width: 300px; height: 300px; }
+}
+/* --- BAGIAN PENCAPAIAN KAMI --- */
+.pencapaian {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.pencapaian-card {
+    background-color: #eee2e2; /* Warna latar pink lembut seperti di gambar */
+    border-radius: 30px;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.pencapaian-card h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #800000; /* Merah Marun */
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Efek bayangan teks */
+}
+
+.pencapaian-card .subtitle {
+    color: #8a6a6a;
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+.pencapaian-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.item {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* Styling Ikon */
+.item i {
+    font-size: 3.5rem;
+    color: #1f2937; /* Warna biru gelap untuk ikon */
+    margin-bottom: 20px;
+}
+
+/* Angka Besar */
+.item h3 {
+    font-size: 3.5rem;
+    color: #800000;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* Judul Kecil */
+.item h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+/* Deskripsi Kecil */
+.item p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .pencapaian-grid {
+        flex-direction: column;
+    }
+    
+    .pencapaian-card h2 {
+        font-size: 2.2rem;
+    }
+}
+/* --- BAGIAN AUTENTIK (SURGA SEAFOOD) --- */
+.autentik {
+    padding: 100px 0;
+    background-color: #fff;
+}
+
+.autentik-container {
+    display: flex;
+    align-items: center; /* Supaya teks pas di tengah vertikal */
+    gap: 60px; /* Jarak antara foto dan teks */
+}
+
+/* Kiri: Pengaturan Kolase Foto */
+.image-collage {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+}
+
+.col-small {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 45%; /* Kolom kecil lebarnya 45% */
+}
+
+.col-big {
+    width: 55%; /* Kolom besar lebarnya 55% */
+}
+
+/* Agar gambar mengisi kotak dengan rapi (tidak gepeng) */
+.image-collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px; /* Sedikit lengkungan di sudut */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.col-small .img-top, 
+.col-small .img-bottom {
+    height: 200px; /* Tinggi fix untuk gambar kecil */
+}
+
+.col-big .img-tall {
+    height: 415px; /* Tinggi total menyamai 2 gambar kecil + gap */
+}
+
+/* Kanan: Pengaturan Teks */
+.autentik-text {
+    flex: 1;
+}
+
+.autentik-text h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #800000; /* Merah Marun */
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.autentik-text p {
+    color: #666; /* Abu-abu tua */
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1rem;
+    text-align: justify; /* Supaya paragraf rata kanan-kiri */
+}
+
+/* Tombol Merah Gelap */
+.btn-primary {
+    display: inline-block;
+    background-color: #800000;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(128, 0, 0, 0.3);
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #5a0000; /* Merah lebih gelap saat dihover */
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .autentik-container {
+        flex-direction: column; /* Tumpuk ke bawah di HP */
+    }
+    
+    .image-collage {
+        width: 100%;
+    }
+    
+    .col-small .img-top, 
+    .col-small .img-bottom,
+    .col-big .img-tall {
+        height: auto; /* Biarkan tinggi menyesuaikan di HP */
+        min-height: 150px;
+    }
+}
+
+/* --- BAGIAN MENU POPULER --- */
+.menu-populer {
+    padding: 80px 0;
+    background-color: #fffbe6; /* Warna Cream/Kuning Muda lembut */
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 3rem;
+    color: #800000;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Efek bayangan teks */
+}
+
+.section-title p {
+    color: #800000;
+    font-weight: 500;
+}
+
+/* Grid Menu (Supaya 3 diatas, 2 dibawah dan di tengah) */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Agar sisa item (baris 2) ada di tengah */
+    gap: 30px;
+}
+
+/* Kartu Menu */
+.menu-card {
+    background: #fff;
+    border-radius: 15px;
+    width: 350px; /* Lebar kartu fix */
+    overflow: hidden; /* Supaya gambar gak keluar batas saat di-zoom */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Bayangan tipis awal */
+    transition: all 0.4s ease; /* Transisi halus */
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Wrapper Gambar untuk Zoom */
+.card-img-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden; /* Wajib ada biar zoom rapi */
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* Kecepatan zoom */
+}
+
+/* Konten Teks */
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    color: #800000;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    min-height: 60px; /* Supaya tinggi kartu rata */
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.card-footer .price {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #800000;
+}
+
+.card-footer .rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+.card-footer .rating i {
+    color: #ffc107; /* Warna Bintang Kuning */
+}
+
+/* --- ANIMASI HOVER (EFEK SENTUH) --- */
+
+/* 1. Kartu naik sedikit & bayangan menebal */
+.menu-card:hover {
+    transform: translateY(-10px); /* Naik ke atas dikit */
+    box-shadow: 0 20px 40px rgba(128, 0, 0, 0.2); /* Bayangan tebal warna merah gelap */
+}
+
+/* 2. Gambar Zoom In */
+.menu-card:hover .card-img-wrapper img {
+    transform: scale(1.15); /* Zoom sebesar 115% */
+}
+/* --- BAGIAN KOMITMEN KAMI --- */
+.komitmen {
+    padding: 80px 0;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+/* Kotak Besar Pembungkus (Pink ) */
+.komitmen-box {
+    background-color: #eddcd9; /* Warna Pink Lembut */
+    border-radius: 40px;
+    padding: 60px 40px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.komitmen-header h2 {
+    font-size: 3rem;
+    color: #800000; /* Merah Marun */
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Efek bayangan teks */
+}
+
+.komitmen-header p {
+    color: #800000;
+    margin-bottom: 50px;
+    font-weight: 500;
+}
+
+/* Grid Kartu */
+.komitmen-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Kartu Individual (Putih) */
+.komitmen-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 300px; /* Lebar kartu */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.4s ease; /* Supaya perubahan warna halus */
+    cursor: pointer;
+}
+
+/* Ikon Awal (kuning) */
+.komitmen-card i {
+    font-size: 3rem;
+    color: #ffc107;
+    margin-bottom: 25px;
+    transition: color 0.4s ease;
+}
+
+/* Judul Awal (Merah) */
+.komitmen-card h3 {
+    color: #800000;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    transition: color 0.4s ease;
+}
+
+/* Teks Awal (Abu-abu) */
+.komitmen-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: color 0.4s ease;
+}
+
+/* --- EFEK HOVER (SENTUH) --- */
+/* Saat kartu disentuh, background jadi merah */
+.komitmen-card:hover {
+    background-color: #800000;
+    transform: translateY(-10px); /* Naik sedikit */
+    box-shadow: 0 15px 30px rgba(128, 0, 0, 0.3);
+}
+
+/* Ubah warna Ikon, Judul, dan Teks jadi Putih saat hover */
+.komitmen-card:hover i,
+.komitmen-card:hover h3,
+.komitmen-card:hover p {
+    color: #ffffff;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .komitmen-box {
+        padding: 40px 20px;
+    }
+    
+    .komitmen-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .komitmen-card {
+        width: 100%;
+    }
+}
+/* --- BAGIAN CERITA MANIS (TESTIMONI) --- */
+.cerita-manis {
+    padding: 80px 0;
+    background-color: #fff8dc; /* Warna Cream / Kuning Muda */
+    overflow: hidden; /* Supaya slider tidak bablas keluar layar */
+}
+
+.title-manis {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #800000;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Efek bayangan teks */
+}
+
+/* Container Slider */
+.slider-container {
+    width: 100%;
+    overflow: hidden; /* Wajib ada untuk memotong konten */
+    padding: 20px 0;
+}
+
+.testimonial-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Animasi geser halus */
+    width: 100%;
+}
+
+/* Kartu Testimoni */
+.testi-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin: 0 15px; /* Jarak antar kartu */
+    
+    /* Ukuran Desktop: Tampil 2 kartu (50% lebar dikurangi margin) */
+    min-width: calc(50% - 30px); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.testi-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.testi-header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Foto jadi bulat */
+    object-fit: cover;
+    border: 3px solid #fcebb6; /* Border tipis di foto */
+}
+
+.testi-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.testi-info .stars i {
+    color: #ffc107; /* Warna Bintang Kuning */
+    font-size: 0.9rem;
+}
+
+.testi-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    font-style: italic;
+}
+
+/* Dots Navigasi */
+.dots-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ddd; /* Warna abu-abu saat tidak aktif */
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dot.active {
+    background-color: #ffc107; /* Warna Kuning saat aktif */
+    transform: scale(1.2);
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .title-manis {
+        font-size: 2.5rem;
+    }
+
+    .testi-card {
+        /* Ukuran HP: Tampil 1 kartu penuh */
+        min-width: calc(100% - 30px);
+    }
+}
+/* --- FOOTER --- */
+footer {
+    background-color: #660000; /* Merah Tua Gelap */
+    color: white;
+    padding: 60px 0 30px 0;
+    margin-top: 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Judul Kolom (Warna Emas/Kuning) */
+.footer-col h3 {
+    color: #ffcc00; 
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Teks Deskripsi */
+.footer-col p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    max-width: 300px;
+}
+
+/* Baris Kontak (Ikon + Teks) */
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.contact-row i {
+    font-size: 1.2rem;
+    width: 20px; /* Lebar tetap biar teks rata */
+}
+
+/* Garis Pemisah Tipis */
+.footer-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+/* Bagian Bawah */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Tombol Sosial Media */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px); /* Naik dikit pas dihover */
+}
+
+/* Warna-warni Tombol Medsos */
+.social-btn.ig {
+    /* Gradient Instagram */
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.social-btn.fb {
+    background-color: #1877F2; /* Biru Facebook */
+}
+
+.social-btn.tt {
+    background-color: #000000; /* Hitam TikTok */
+    border: 1px solid #333;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* --- CSS HALAMAN MENU --- */
+
+/* 1. Header Gambar Custom */
+.menu-banner {
+    width: 100%;
+    overflow: hidden;
+    background-color: #800000; /* Warna cadangan kalau gambar gagal load */
+    display: flex;
+    justify-content: center;
+}
+
+.banner-img {
+    width: 100%;
+    max-width: 1400px; /* Batas lebar maksimal agar tidak terlalu zoom di layar ultrawide */
+    height: auto;
+    display: block;
+    /* Efek bayangan di bawah gambar header supaya menyatu dengan halaman */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+}
+
+/* =========================================
+   HEADER MENU (PHOTO FOCUSED - STRAIGHT)
+   ========================================= */
+
+.header-photo-hero {
+    position: relative;
+    width: 100%;
+    height: 450px; /* Tinggi banner, sesuaikan jika perlu */
+    
+    /* Gambar akan diatur lewat HTML biar gampang diganti */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* KITA HAPUS BAGIAN BORDER-RADIUS LENGKUNG DI SINI */
+    /* border-bottom-left-radius: ...; (HAPUS) */
+    /* border-bottom-right-radius: ...; (HAPUS) */
+    
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1); /* Bayangan lebih halus */
+    margin-bottom: 60px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay Gelap (Opsional, biar teks lebih kebaca kalau fotonya terang) */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Ubah 0.2 jadi 0 kalau mau foto aslinya 100% */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+/* Judul Besar Seperti di Contoh Gambar */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; /* Ukuran font besar */
+    font-weight: 700;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    margin: 0;
+    /* Animasi muncul pelan */
+    opacity: 0; 
+    animation: fadeUp 1s ease forwards;
+}
+/* =========================================
+   HEADER TENTANG (MODERN MINIMALIST)
+   ========================================= */
+
+.about-hero-modern {
+    position: relative;
+    width: 100%;
+    min-height: 90vh; /* Full Height */
+    background-color: #800000;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+/* Background Maroon dengan Gradasi Halus */
+.about-bg-maroon {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Gradasi dari Kiri (Gelap) ke Kanan (Sedikit Terang) */
+    background: linear-gradient(to right, #600000 0%, #800000 100%);
+    z-index: 0;
+}
+
+.about-modern-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- KIRI: GAMBAR (Gaya Floating ala Beranda) --- */
+.about-image-box {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px; /* Biar efek 3D lebih terasa */
+}
+
+/* Efek Cahaya Emas di Belakang */
+.glow-circle-about {
+    position: absolute;
+    width: 450px; /* Sesuaikan ukuran dengan fotonya */
+    height: 550px; /* Lebih tinggi karena fotonya portrait */
+    /* Gradasi cahaya emas pudar */
+    background: radial-gradient(ellipse at center, rgba(255, 193, 7, 0.3) 0%, transparent 70%);
+    border-radius: 50% 40% / 40% 50%; /* Bentuk agak lonjong organik */
+    z-index: 0;
+    animation: pulseGlowAbout 4s infinite alternate;
+}
+
+/* Gambar Melayang */
+.floating-about-img {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 550px; /* Tinggi tetap agar konsisten */
+    object-fit: cover;
+    border-radius: 20px; /* Sudut lebih lembut */
+    z-index: 2;
+    /* Bayangan tebal biar kesannya melayang tinggi */
+    filter: drop-shadow(0 40px 60px rgba(0,0,0,0.6));
+    animation: floatImgAbout 6s ease-in-out infinite;
+}
+
+/* --- ANIMASI --- */
+
+/* Animasi Mengapung Naik Turun */
+@keyframes floatImgAbout {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(1deg); } /* Gerak lebih dramatis */
+}
+
+/* Animasi Cahaya Berdenyut */
+@keyframes pulseGlowAbout {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.15); opacity: 0.7; }
+}
+
+/* RESPONSIF HP UNTUK GAMBAR BARU */
+@media (max-width: 768px) {
+    .about-image-box { width: 100%; margin-bottom: 40px; }
+    .floating-about-img { height: 400px; max-width: 320px; }
+    .glow-circle-about { width: 320px; height: 420px; }
+}
+
+/* --- KANAN: TEKS (Bold Typography) --- */
+.about-text-box {
+    flex: 1;
+    color: white;
+}
+
+.modern-badge-line {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: #ffc107; /* Emas */
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ffc107;
+    padding-bottom: 5px;
+}
+
+.about-modern-title {
+    font-family: 'Playfair Display', serif; /* Font Serif Mewah */
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.gold-separator {
+    width: 80px;
+    height: 4px;
+    background-color: #ffc107;
+    margin-bottom: 30px;
+}
+
+.about-modern-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+    font-weight: 300;
+    max-width: 500px;
+}
+
+/* RESPONSIF HP */
+@media (max-width: 768px) {
+    .about-hero-modern { padding: 120px 0 80px 0; min-height: auto; }
+    .about-modern-wrapper { flex-direction: column-reverse; gap: 50px; text-align: center; }
+    
+    /* Gambar di HP */
+    .about-image-box { width: 100%; }
+    .about-main-img { height: 400px; max-width: 320px; }
+    .img-outline-decor { height: 400px; max-width: 320px; top: 15px; left: 15px; }
+    
+    /* Teks di HP */
+    .about-text-box { padding: 0 20px; }
+    .about-modern-title { font-size: 3.5rem; }
+    .gold-separator { margin: 20px auto; } /* Tengahin garis */
+}
+/* 2. Section Cerita (Background Cream) */
+.story-section {
+    padding: 80px 0;
+    background-color: #fffbe6; /* Warna Cream Lembut */
+}
+
+.story-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Bagian Kiri: 2 Gambar */
+.story-images {
+    flex: 1;
+    display: flex;
+    gap: 20px; /* Jarak antar 2 foto */
+}
+
+.img-col {
+    flex: 1;
+    height: 450px; /* Tinggi foto vertikal */
+}
+
+.img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px; /* Sudut sedikit tumpul */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Agar foto terlihat naik turun sedikit (estetik) */
+.img-col:nth-child(2) {
+    margin-top: 40px; /* Foto kedua turun dikit */
+}
+
+/* Bagian Kanan: Teks */
+.story-text {
+    flex: 1;
+}
+
+.script-subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #666; /* Warna abu-abu kecoklatan */
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.serif-title {
+    font-family: 'Playfair Display', serif; /* Font Serif Elegan */
+    font-size: 3rem;
+    color: #000;
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.story-text p {
+    font-family: 'Montserrat', sans-serif;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .story-wrapper {
+        flex-direction: column;
+    }
+
+    .story-images {
+        height: auto;
+    }
+    
+    .img-col {
+        height: 300px;
+    }
+    
+    .img-col:nth-child(2) {
+        margin-top: 20px;
+    }
+    
+    .story-text {
+        text-align: center;
+    }
+    
+    .story-text p {
+        text-align: center;
+    }
+}
+
+/* --- SECTION MENGAPA OMAH KERANG --- */
+.why-us {
+    padding: 80px 0;
+    background-color: #ffffff; /* Latar Putih Bersih */
+}
+
+.why-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #800000;
+    margin-bottom: 60px;
+    /* Efek bayangan teks seperti di screenshot */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.why-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.why-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    background: #fff;
+    border: 1px solid #eee; /* Garis pinggir tipis */
+    border-radius: 25px;    /* Sudut melengkung */
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Bayangan halus */
+    transition: transform 0.3s;
+}
+
+.why-card:hover {
+    transform: translateY(-10px); /* Naik dikit pas disentuh */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Ikon Kuning Emas */
+.icon-box {
+    margin-bottom: 20px;
+}
+
+.icon-box i {
+    font-size: 3rem;
+    color: #ffc107; /* Warna Kuning Emas */
+    /* Opsional: Jika ingin ikon terlihat 'garis' saja (outline style) */
+    /* -webkit-text-stroke: 1px #ffc107; */
+    /* color: transparent; */ 
+    /* Tapi pakai solid color kuning biasanya lebih jelas */
+}
+
+.why-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #800000;
+    margin-bottom: 15px;
+}
+
+.why-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .why-title {
+        font-size: 2rem;
+    }
+    .why-card {
+        margin-bottom: 20px;
+    }
+}
+/* =========================================
+   SECTION PERJALANAN (TIMELINE FINAL FIX)
+   ========================================= */
+
+.journey-section {
+    padding: 100px 0;
+    background-color: #fffbe6; /* Cream Lembut */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header Judul */
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.serif-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.main-journey-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    color: #800000;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Garis kecil di bawah judul */
+.title-line {
+    width: 70px;
+    height: 4px;
+    background-color: #800000;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+/* --- CONTAINER TIMELINE --- */
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Garis Vertikal Tengah */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background-color: #d6cfb8; /* Warna garis abu cream */
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+    border-radius: 3px;
+}
+
+/* --- ITEM WRAPPER --- */
+.timeline-item {
+    padding: 10px 50px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+
+/* --- MARKER (BENTUK TETESAN AIR) --- */
+.timeline-marker {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background-color: #800000; /* Merah Marun */
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 4px #800000;
+    top: 15px;
+    z-index: 10;
+    
+    /* Flexbox biar teks di tengah */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- LOGIKA ROTASI AGAR TEKS LURUS --- */
+
+/* 1. Item Kiri: Marker di kanan, Kotak putar 45deg */
+.timeline-item.left .timeline-marker {
+    right: -27px;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(45deg); 
+}
+/* Teks Tahun Kiri: Putar balik -45deg biar LURUS */
+.timeline-item.left .timeline-marker span {
+    transform: rotate(-45deg); 
+}
+
+/* 2. Item Kanan: Marker di kiri, Kotak putar -45deg */
+.timeline-item.right .timeline-marker {
+    left: -27px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+}
+/* Teks Tahun Kanan: Putar balik 45deg biar LURUS */
+.timeline-item.right .timeline-marker span {
+    transform: rotate(45deg);
+}
+
+/* --- STYLE TEKS TAHUN (KUNING & TEBAL) --- */
+.timeline-marker span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800 !important;
+    color: #ffe600 !important; /* KUNING EMAS MUTLAK */
+    display: block; /* Wajib block agar bisa diputar */
+}
+
+/* --- KONTEN TEXT (KOTAK PUTIH) --- */
+.timeline-content {
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(128, 0, 0, 0.1);
+}
+
+.timeline-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: #800000;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.timeline-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- RESPONSIF HP (MOBILE) --- */
+@media (max-width: 768px) {
+    .main-journey-title { font-size: 2rem; }
+    .timeline::after { left: 30px; }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 80px; 
+        padding-right: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+    
+    /* Marker di HP selalu di kiri */
+    .timeline-item.left .timeline-marker, 
+    .timeline-item.right .timeline-marker {
+        left: 2px;
+        right: auto;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+    }
+    
+    /* Teks tahun di HP putar balik 45deg */
+    .timeline-item.left .timeline-marker span,
+    .timeline-item.right .timeline-marker span {
+        transform: rotate(45deg);
+    }
+}
+
+/* =========================================
+   SECTION JAM OPERASIONAL (FINAL DATA FIX)
+   ========================================= */
+
+.hours-elegant {
+    padding: 100px 0;
+    background-color: #ffffff;
+    /* Pattern grid tipis biar kelihatan arsitektural */
+    background-size: 40px 40px;
+}
+
+.hours-grid-elegant {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+/* KARTU ELEGAN */
+.time-card-elegant {
+    background: #fff;
+    width: 300px;
+    padding: 50px 30px;
+    border: 1px solid #eaeaea; /* Garis pinggir sangat tipis */
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03); /* Bayangan super halus */
+}
+
+/* Hover Effect: Kartu naik, border jadi emas */
+.time-card-elegant:hover {
+    transform: translateY(-10px);
+    border-color: #ffc107;
+    box-shadow: 0 15px 40px rgba(128, 0, 0, 0.08);
+}
+
+/* HEADER HARI */
+.day-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #800000;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gold-line {
+    width: 40px;
+    height: 2px;
+    background-color: #ffc107; /* Emas */
+    margin: 0 auto 30px auto; /* Tengah */
+    transition: width 0.3s ease;
+}
+
+.time-card-elegant:hover .gold-line {
+    width: 80px; /* Garis memanjang saat hover */
+}
+
+/* JAM (ANGKA) */
+.time-range {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #222;
+    font-weight: 500; /* Tipis elegan */
+    margin-bottom: 10px;
+}
+
+.time-desc {
+    font-family: 'Great Vibes', cursive;
+    color: #888;
+    font-size: 1.2rem;
+}
+
+/* --- KHUSUS HARI LIBUR (KAMIS) --- */
+.time-card-elegant.closed-day {
+    background-color: #fcfcfc; /* Sedikit abu-abu */
+}
+
+.closed-icon {
+    font-size: 2rem;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.closed-text {
+    font-size: 1.8rem; /* Tulisan LIBUR sedikit lebih kecil */
+    color: #800000;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Note Bawah */
+.info-note-elegant {
+    margin-top: 60px;
+    color: #555;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .hours-grid-elegant {
+        flex-direction: column;
+        align-items: center;
+    }
+    .time-card-elegant {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* =========================================
+   HEADER GALERI (INNOVATIVE FLOATING - MAROON EDITION)
+   ========================================= */
+
+.gallery-hero-innovative {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    /* UPDATE: Gradasi Dominan Maroon (#800000) */
+    /* Tengah agak terang dikit biar kayak kena cahaya, pinggir Maroon Solid */
+    background: radial-gradient(circle at center, #9e0000 0%, #800000 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* KOTAK TENGAH (JUDUL) */
+.hero-center-box {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    padding: 60px;
+    
+    /* Efek Kaca (Glassmorphism) */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Border sedikit lebih terang */
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    max-width: 600px;
+}
+
+.hero-center-box .script-subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #ffc107; /* Emas tetap dipertahankan sebagai aksen */
+    margin-bottom: 5px;
+}
+
+.hero-center-box .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.hero-center-box p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* FOTO MELAYANG (FLOATING CARDS) */
+.float-card {
+    position: absolute;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    opacity: 0.85; /* Sedikit lebih jelas dibanding sebelumnya */
+    transition: all 0.5s;
+}
+
+.float-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Saat Hover Kartu */
+.float-card:hover {
+    opacity: 1;
+    z-index: 20;
+    transform: scale(1.1) !important;
+    border-color: #ffc107; /* Border jadi emas saat disentuh */
+    cursor: pointer;
+}
+
+/* POSISI & ANIMASI (Tetap sama biar gerakannya estetik) */
+
+/* Kartu 1: Kiri Atas */
+.card-1 {
+    width: 280px; height: 350px;
+    top: 10%; left: 10%;
+    transform: rotate(-10deg);
+    animation: floatUp 6s ease-in-out infinite;
+}
+
+/* Kartu 2: Kanan Bawah */
+.card-2 {
+    width: 300px; height: 220px;
+    bottom: 10%; right: 5%;
+    transform: rotate(5deg);
+    animation: floatDown 7s ease-in-out infinite;
+}
+
+/* Kartu 3: Kanan Atas */
+.card-3 {
+    width: 200px; height: 200px;
+    top: 15%; right: 15%;
+    transform: rotate(15deg);
+    filter: blur(1px);
+    animation: floatUp 8s ease-in-out infinite;
+}
+
+/* Kartu 4: Kiri Bawah */
+.card-4 {
+    width: 220px; height: 180px;
+    bottom: 15%; left: 15%;
+    transform: rotate(-5deg);
+    filter: blur(1px);
+    animation: floatDown 9s ease-in-out infinite;
+}
+
+/* KEYFRAMES ANIMASI */
+@keyframes floatUp {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-20px) rotate(-8deg); }
+}
+
+@keyframes floatDown {
+    0%, 100% { transform: translateY(0) rotate(5deg); }
+    50% { transform: translateY(20px) rotate(8deg); }
+}
+
+/* RESPONSIF HP */
+@media (max-width: 768px) {
+    .hero-center-box .hero-title { font-size: 3rem; }
+    .card-3, .card-4 { display: none; }
+    
+    .card-1 {
+        width: 120px; height: 150px;
+        top: 5%; left: 5%;
+        opacity: 0.5;
+    }
+    .card-2 {
+        width: 120px; height: 150px;
+        bottom: 5%; right: 5%;
+        opacity: 0.5;
+    }
+}
+/* =========================================
+   KONTEN GALERI (HOVER REVEAL EFFECT)
+   ========================================= */
+
+.gallery-content {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+/* Filter Sederhana */
+.gallery-filter {
+    margin-bottom: 50px;
+}
+
+.gallery-filter span {
+    display: inline-block;
+    margin: 0 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.gallery-filter span.active,
+.gallery-filter span:hover {
+    color: #800000;
+}
+
+.gallery-filter span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #800000;
+}
+
+
+/* GRID LAYOUT */
+.gallery-grid {
+    display: grid;
+    /* Membuat kolom otomatis responsive (min lebar 350px) */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px;
+}
+
+/* ITEM GALERI */
+.gallery-item {
+    position: relative;
+    height: 400px; /* Tinggi kotak foto */
+    border-radius: 15px;
+    overflow: hidden; /* Wajib ada biar gambar ga keluar pas di-zoom */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+/* GAMBAR */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease; /* Zoom halus */
+}
+
+/* LAYER GELAP (OVERLAY) */
+.overlay-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient Merah Gelap Transparan */
+    background: linear-gradient(to top, rgba(90, 0, 0, 0.95), rgba(128, 0, 0, 0.6));
+    
+    /* Awalnya sembunyi (Opacity 0) */
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+/* TEKS DI DALAM OVERLAY */
+.text-box {
+    transform: translateY(20px); /* Awalnya turun dikit */
+    transition: transform 0.4s ease;
+}
+
+.text-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #ffc107; /* Emas */
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.text-box p {
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* TOMBOL 'LIHAT DETAIL' */
+.view-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid #fff;
+    color: #fff;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+}
+
+.view-btn:hover {
+    background: #fff;
+    color: #800000;
+}
+
+
+/* --- INTERAKSI HOVER (SAAT DISENTUH) --- */
+
+/* 1. Gambar Zoom */
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* 2. Overlay Muncul */
+.gallery-item:hover .overlay-content {
+    opacity: 1;
+}
+
+/* 3. Teks Naik ke Posisi Semula */
+.gallery-item:hover .text-box {
+    transform: translateY(0);
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .gallery-item {
+        height: 300px;
+    }
+}
+/* =========================================
+   HALAMAN KONTAK (MASTERPIECE & GLASS)
+   ========================================= */
+/* header */
+.contact-hero-maroon-gold {
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Tinggi yang cukup untuk kesan megah */
+    /* Gradasi dari Merah Sedikit Terang ke Merah Maroon Solid */
+    background: linear-gradient(to bottom, #9e0000 0%, #800000 100%);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Container Konten Tengah */
+.hero-content-luxury {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    animation: fadeUpLuxury 1s ease-out;
+}
+
+/* Subtitle Kecil di Atas */
+.luxury-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 4px; /* Huruf renggang */
+    text-transform: uppercase;
+    color: #ffc107; /* Emas cerah (agar kontras dengan maroon baru) */
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Judul Utama Raksasa Emas */
+.luxury-title-gold {
+    font-family: 'Playfair Display', serif; /* Font Serif Elegan */
+    font-size: 6rem; /* Ukuran Sangat Besar */
+    font-weight: 700;
+    color: #ffc107; /* Warna Emas Terang */
+    line-height: 1;
+    margin: 0 0 30px 0;
+    /* Efek bayangan agar emasnya terlihat "menyala" */
+    text-shadow: 
+        2px 2px 4px rgba(0,0,0,0.3),
+        0 0 30px rgba(255, 193, 7, 0.4);
+}
+
+/* Garis Pemisah Emas */
+.luxury-divider-gold {
+    width: 80px;
+    height: 3px;
+    background-color: #ffc107;
+    margin: 0 auto 30px auto;
+}
+
+/* Deskripsi Bawah */
+.luxury-description {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #fff; /* Putih bersih agar terbaca jelas di maroon */
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Animasi Muncul Pelan */
+@keyframes fadeUpLuxury {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .contact-hero-maroon-gold { height: 50vh; }
+    .luxury-title-gold { font-size: 3.5rem; }
+    .luxury-subtitle { font-size: 0.85rem; letter-spacing: 2px; }
+    .luxury-description { font-size: 1rem; padding: 0 20px; }
+}
+
+/* --- 2. KONTEN KONTAK (GLASS FORM - CLEAN BACKGROUND) --- */
+.contact-glass-section {
+    padding: 100px 0;
+    background-color: #f8f8f8; /* Warna latar polos bersih */
+    /* background-image dan background-size SUDAH DIHAPUS */
+    overflow: hidden;
+}
+
+/* ... (Kode CSS di bawah ini TETAP SAMA, tidak perlu diubah) ... */
+.contact-wrapper-glass {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* KIRI: VISUAL & INFO */
+.contact-visual-glass {
+    flex: 1;
+    position: relative;
+    height: 500px;
+}
+
+/* Polaroid Miring */
+.polaroid {
+    position: absolute;
+    background: #fff;
+    padding: 10px 10px 35px 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    transition: transform 0.5s;
+    border: 1px solid #eee;
+}
+.polaroid img {
+    width: 220px; height: 300px; object-fit: cover; display: block;
+}
+.p-glass-1 { top: 0; left: 20px; transform: rotate(-6deg); z-index: 1; }
+.p-glass-2 { top: 40px; left: 80px; transform: rotate(4deg); z-index: 2; }
+
+.contact-visual-glass:hover .p-glass-1 { transform: rotate(-10deg) translateX(-10px); }
+.contact-visual-glass:hover .p-glass-2 { transform: rotate(8deg) translateX(10px); }
+
+/* Teks Info di Bawah Foto */
+.visual-text-glass {
+    position: relative;
+    z-index: 3;
+    margin-top: 360px; /* Di bawah foto */
+    margin-left: 20px;
+}
+
+.visual-text-glass h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #800000;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.info-list-glass .item-glass {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+}
+.item-glass i { color: #800000; width: 20px; text-align: center; }
+
+/* KANAN: FORMULIR KACA + RATING */
+.form-box-glass {
+    flex: 1;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.8);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+}
+
+.form-heading-glass {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.form-sub-glass {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* RATING INPUT */
+.rating-input-wrapper {
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    border: 1px solid #eee;
+}
+
+.rating-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse; /* Trik hover CSS */
+    justify-content: flex-start;
+    gap: 8px;
+}
+.stars input { display: none; }
+.stars label {
+    font-size: 1.5rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+    color: #ffc107; /* Emas */
+    transform: scale(1.1);
+}
+
+/* INPUT MODERN */
+.input-modern-glass { margin-bottom: 20px; }
+.input-modern-glass input, .input-modern-glass textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    background: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+}
+.input-modern-glass input:focus, .input-modern-glass textarea:focus {
+    border-color: #800000;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+.btn-submit-glass {
+    width: 100%;
+    padding: 15px;
+    background: #800000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+.btn-submit-glass:hover {
+    background: #600000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(128, 0, 0, 0.2);
+}
+
+/* MAP GRAYSCALE */
+.map-section-gray iframe {
+    filter: grayscale(100%) invert(90%) contrast(90%);
+    transition: filter 0.5s;
+}
+.map-section-gray:hover iframe {
+    filter: none;
+}
+
+/* RESPONSIF HP */
+@media (max-width: 768px) {
+    .contact-wrapper-glass { flex-direction: column; gap: 50px; }
+    .contact-visual-glass { width: 100%; height: 400px; display: flex; flex-direction: column; align-items: center; }
+    .polaroid { position: relative; top: 0; left: 0; transform: none !important; margin-bottom: 20px; }
+    .p-glass-2 { display: none; } /* Sembunyikan 1 foto di HP */
+    .visual-text-glass { margin-top: 20px; margin-left: 0; text-align: center; }
+    .form-box-glass { width: 100%; padding: 30px; }
+}
+
+/* =========================================
+   HALAMAN LOGIN ADMIN (SPLIT SCREEN LUXURY)
+   ========================================= */
+
+/* Reset Body Khusus Login agar tidak scroll */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.login-split-screen {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fff;
+}
+
+/* --- KIRI: VISUAL (MAROON) --- */
+.login-visual-side {
+    flex: 1; /* Lebar 50% */
+    position: relative;
+    background-color: #800000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+.visual-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2; /* Gambar samar di belakang */
+    mix-blend-mode: luminosity; /* Biar warnanya nyatu sama merah */
+}
+
+.visual-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #5a0000 0%, #800000 100%);
+    z-index: 1;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    max-width: 500px;
+}
+
+.login-logo-img {
+    width: 120px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+.visual-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.visual-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.visual-line {
+    width: 50px;
+    height: 2px;
+    background-color: #ffc107; /* Emas */
+    margin: 30px auto;
+}
+
+.visual-quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #ffc107;
+}
+
+
+/* --- KANAN: FORM (CREAM) --- */
+.login-form-side {
+    flex: 1; /* Lebar 50% */
+    background-color: #fffbf2; /* Cream lembut sesuai request */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Hiasan Sudut */
+.login-form-side::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: #ffc107;
+    opacity: 0.1;
+    border-radius: 50%;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: #fff; /* Kartu Putih di atas Cream */
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(128, 0, 0, 0.05); /* Bayangan merah halus */
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.welcome-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #800000;
+    margin-bottom: 5px;
+}
+
+.sub-welcome {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Input Styles */
+.input-group-login {
+    margin-bottom: 25px;
+}
+
+.input-group-login label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.input-field {
+    position: relative;
+}
+
+.input-field i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 15px 15px 15px 45px; /* Padding kiri buat icon */
+    border: 1px solid #ddd;
+    border-radius: 50px; /* Input Bulat Modern */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    background-color: #fcfcfc;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-field input:focus {
+    border-color: #800000;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.05);
+}
+
+.input-field input:focus + i {
+    color: #800000;
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.remember-me input { accent-color: #800000; }
+.forgot-pass { color: #800000; text-decoration: none; font-weight: 600; }
+.forgot-pass:hover { text-decoration: underline; }
+
+/* Button Login */
+.btn-login-admin {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #800000, #a00000);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.btn-login-admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(128, 0, 0, 0.3);
+    background: linear-gradient(to right, #a00000, #800000);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #aaa;
+    font-size: 0.8rem;
+}
+
+/* RESPONSIF HP */
+@media (max-width: 768px) {
+    .login-split-screen { flex-direction: column; }
+    .login-visual-side { display: none; /* Sembunyikan visual di HP biar fokus login */ }
+    .login-form-side { padding: 20px; background-color: #fff; }
+    .form-wrapper { box-shadow: none; padding: 0; }
+}
+
+/* =========================================
+   LAYOUT ADMIN (FIXED SIDEBAR & CENTERED CONTENT)
+   ========================================= */
+
+/* Reset & Base */
+body { margin: 0; padding: 0; background-color: #fdfbf7; font-family: 'Montserrat', sans-serif; }
+* { box-sizing: border-box; }
+
+.admin-wrapper {
+    display: flex; /* KUNCI UTAMA: Biar Sidebar & Konten Jejer */
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- 1. SIDEBAR (KIRI) --- */
+.sidebar {
+    width: 260px; /* Lebar Tetap */
+    background-color: #800000; /* Maroon */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: fixed; /* Supaya sidebar diam saat discroll */
+    height: 100vh;
+    left: 0; top: 0;
+    z-index: 100;
+}
+
+.sidebar-header h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.sidebar-menu { list-style: none; padding: 0; margin: 0; }
+.sidebar-menu li { margin-bottom: 10px; }
+.sidebar-menu a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffc107;
+    font-weight: 600;
+}
+.sidebar-menu i { width: 25px; }
+
+
+/* --- 2. KONTEN UTAMA (KANAN) --- */
+.main-content {
+    margin-left: 260px; /* Geser konten ke kanan sebesar lebar sidebar */
+    flex: 1; /* Ambil sisa ruang */
+    padding: 40px 50px;
+    width: calc(100% - 260px); /* Pastikan lebar pas */
+}
+
+/* Header Halaman */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #800000; /* Maroon sesuai logo */
+    margin: 0;
+}
+.page-subtitle { color: #888; margin-top: 5px; }
+
+/* --- PERBAIKAN TOMBOL TAMBAH (BTN-ADD) --- */
+.btn-add {
+    display: inline-flex;       /* PENTING: Supaya padding jalan */
+    align-items: center;        /* Icon & Teks sejajar vertikal */
+    justify-content: center;
+    gap: 10px;                  /* Jarak icon ke teks */
+    
+    background: linear-gradient(135deg, #800000 0%, #a50000 100%); /* Warna Maroon Mewah */
+    color: white !important;    /* Teks wajib putih */
+    
+    padding: 12px 30px;         /* Padding Besar */
+    border-radius: 50px;        /* Bulat estetik */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    
+    box-shadow: 0 4px 15px rgba(128, 0, 0, 0.3); /* Bayangan */
+    transition: 0.3s;
+    white-space: nowrap;        /* Teks dilarang turun baris */
+    min-width: 180px;           /* Lebar minimal */
+}
+
+.btn-add:hover {
+    background: linear-gradient(135deg, #a50000 0%, #c00000 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(128, 0, 0, 0.4);
+}
+.btn-add i { font-size: 1.1rem; }
+
+
+/* --- 3. TABEL ESTETIK (Sesuai Referensi) --- */
+.card-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    overflow: hidden; /* Biar sudut tumpul tabel kelihatan */
+    border-top: 5px solid #800000; /* Aksen garis atas maroon */
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header Tabel (Warna Cream/Kuning Lembut) */
+.menu-table thead {
+    background-color: #fff3cd; /* Warna Cream sesuai referensi */
+}
+
+.menu-table th {
+    padding: 18px 15px;
+    color: #856404; /* Warna teks coklat tua */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #ffeeba;
+}
+
+/* Isi Tabel */
+.menu-table td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.menu-table tr:hover { background-color: #fcfcfc; }
+.menu-table tr:last-child td { border-bottom: none; }
+
+/* Alignment Helper */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.fw-bold { font-weight: 600; }
+
+/* Elemen Kecil */
+.img-thumbnail-box {
+    width: 60px; height: 60px;
+    border-radius: 8px; overflow: hidden;
+    margin: 0 auto;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.img-thumbnail-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.menu-name { font-size: 1rem; color: #333; font-weight: 600; }
+.menu-price { color: #800000; font-weight: 600; }
+.menu-desc { font-size: 0.85rem; color: #777; line-height: 1.4; }
+
+/* Badges */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge-food { background-color: #e2e6ea; color: #800000; }
+.badge-drink { background-color: #e2e6ea; color: #007bff; }
+
+/* Tombol Aksi */
+.action-group {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-icon {
+    width: 35px; height: 35px;
+    border-radius: 8px;
+    display: flex; justify-content: center; align-items: center;
+    text-decoration: none;
+    transition: 0.2s;
+    border: 1px solid #ddd;
+}
+.btn-edit { color: #800000; border-color: #800000; }
+.btn-edit:hover { background-color: #800000; color: white; }
+
+.btn-delete { color: #dc3545; border-color: #dc3545; background: transparent; cursor: pointer; }
+.btn-delete:hover { background-color: #dc3545; color: white; }
+
+/* Empty State */
+.empty-state { color: #ccc; }
+.empty-state i { font-size: 3rem; margin-bottom: 10px; }
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .admin-wrapper { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main-content { margin-left: 0; width: 100%; padding: 20px; }
+    .menu-table { display: block; overflow-x: auto; } /* Tabel bisa discroll di HP */
+}
+/* =========================================
+   GALERI ADMIN (GRID ESTETIK)
+   ========================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Grid Responsif */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(128, 0, 0, 0.15);
+}
+
+.gallery-img-box {
+    width: 100%;
+    height: 220px; /* Tinggi Fix biar rapi */
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-card:hover .gallery-img-box img {
+    transform: scale(1.1); /* Zoom effect */
+}
+
+/* Overlay Action (Muncul pas Hover) */
+.gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Hitam transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .gallery-overlay { opacity: 1; }
+
+.btn-delete-circle {
+    width: 50px; height: 50px;
+    background: white;
+    color: #dc3545;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    transition: 0.2s;
+}
+.btn-delete-circle:hover { background: #dc3545; color: white; transform: scale(1.1); }
+
+.gallery-info {
+    padding: 15px;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+}
+
+.gallery-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; /* Titik titik kalau kepanjangan */
+}
+
+/* Form Upload Sederhana */
+.upload-area {
+    border: 2px dashed #800000;
+    background: #fffafa;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+.upload-area:hover { background: #ffebeb; }
+
+/* Styling Tombol Aksi Galeri */
+.btn-circle {
+    width: 45px; height: 45px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+/* Warna Tombol Edit (Biru) */
+.btn-edit { background: white; color: #007bff; }
+.btn-edit:hover { background: #007bff; color: white; transform: scale(1.1); }
+
+/* Warna Tombol Hapus (Merah) */
+.btn-delete { background: white; color: #dc3545; }
+.btn-delete:hover { background: #dc3545; color: white; transform: scale(1.1); }
